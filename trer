@@ -1,0 +1,68 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import warnings
+warnings.filterwarnings('ignore')
+
+print("Generating combined formula image with white background and black text...")
+
+# Create a single figure with all equations
+fig, axes = plt.subplots(3, 2, figsize=(15, 12), facecolor='white')
+axes = axes.flatten()
+
+# Hide axes for all subplots
+for ax in axes:
+    ax.axis('off')
+
+# Image 1: Momentum Equation
+axes[0].text(0.1, 0.6, "Momentum Equation", fontsize=14, weight='bold', color='black')
+axes[0].text(0.1, 0.4, r"$\frac{\partial u}{\partial t} = -u\frac{\partial u}{\partial x} - v\frac{\partial u}{\partial y} - w\frac{\partial u}{\partial z} - \frac{1}{\rho}\frac{\partial P}{\partial x}$",
+             fontsize=12, bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.3), color='black')
+axes[0].text(0.1, 0.2, "Simplified Navier-Stokes", fontsize=10, style='italic', color='black')
+
+# Image 2: Thermodynamic Energy Equation
+axes[1].text(0.1, 0.6, "Thermodynamic Energy Equation", fontsize=14, weight='bold', color='black')
+axes[1].text(0.1, 0.4, r"$\frac{\partial T}{\partial t} = -u\frac{\partial T}{\partial x} - v\frac{\partial T}{\partial y} - w\frac{\partial T}{\partial z}$",
+             fontsize=12, bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.3), color='black')
+axes[1].text(0.1, 0.2, "Temperature advection by wind", fontsize=10, style='italic', color='black')
+
+# Image 3: Pressure Change Equation
+axes[2].text(0.1, 0.6, "Pressure Change Equation", fontsize=14, weight='bold', color='black')
+axes[2].text(0.1, 0.4, r"$\frac{\partial P}{\partial t} \approx -c^2 \left( \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} \right)$",
+             fontsize=12, bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.3), color='black')
+axes[2].text(0.1, 0.2, "From continuity approximation", fontsize=10, style='italic', color='black')
+
+# Image 4: Temperature Derivatives
+axes[3].text(0.1, 0.7, "Temperature Partial Derivatives", fontsize=14, weight='bold', color='black')
+axes[3].text(0.1, 0.5, r"$T(x,y) = 300 - 0.5x^2 + 0.3y$", fontsize=11, color='black')
+axes[3].text(0.1, 0.4, r"$\frac{\partial T}{\partial x} = -x$", fontsize=11, color='black')
+axes[3].text(0.1, 0.3, r"$\frac{\partial T}{\partial y} = 0.3$", fontsize=11, color='black')
+axes[3].text(0.1, 0.2, "Gradient: ∇T = (-x, 0.3)", fontsize=10, style='italic', color='black')
+
+# Image 5: Related Rates Calculation
+calc_steps = [
+    r"$\frac{\partial u}{\partial t} = -\frac{1}{\rho}\frac{\partial P}{\partial x}$",
+    r"$= -\frac{1}{1.2} \times (-2)$",
+    r"$= \frac{2}{1.2}$",
+    r"$= 1.67$ m/s²"
+]
+axes[4].text(0.1, 0.8, "Related Rates Example", fontsize=14, weight='bold', color='black')
+for i, step in enumerate(calc_steps):
+    axes[4].text(0.1, 0.7 - i*0.12, step, fontsize=11, color='black')
+
+# Image 6: Summary
+summary = """Key Calculus Tools in NWP:
+1. Partial Derivatives: ∂/∂x, ∂/∂y, ∂/∂z
+2. Time Derivatives: ∂/∂t
+3. Related Rates: dA/dt ∝ dB/dt
+4. Gradient: ∇ = (∂/∂x, ∂/∂y, ∂/∂z)"""
+
+axes[5].text(0.1, 0.7, "Summary: Calculus in Weather Prediction", fontsize=14, weight='bold', color='black')
+axes[5].text(0.1, 0.3, summary, fontsize=11,
+             bbox=dict(boxstyle='round', facecolor='lightyellow', alpha=0.3), color='black')
+
+plt.suptitle("Calculus Formulas for Numerical Weather Prediction", fontsize=16, weight='bold', color='black')
+plt.tight_layout()
+plt.savefig('NWP_Calculus_Formulas.png', dpi=300, bbox_inches='tight', facecolor='white')
+plt.close(fig)
+
+print("Combined formula image saved as 'NWP_Calculus_Formulas.png'.")
